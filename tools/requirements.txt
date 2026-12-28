@@ -1,0 +1,3 @@
+# for adding photos (tools/blu.py) and photographing the site (tools/shots.py)
+Pillow>=10
+playwright>=1.44

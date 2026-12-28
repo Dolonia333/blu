@@ -1,0 +1,6 @@
+# for cut-outs, fabrics, scenes and 3D pieces: tools/cutout.py, fabric.py, scene.py, model.py
+-r requirements.txt
+numpy
+opencv-python-headless
+rembg[cpu]>=2.0.60
+pymatting

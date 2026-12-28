@@ -4,7 +4,38 @@ A portfolio for [Blu](https://www.instagram.com/blusview_/), a fashion designer 
 
 ![BLU, the portfolio issue](site/img/share.jpg)
 
-Everything it needs is in this repo. Fonts, photos and 3D pieces all load from your own server, and there is no database and nothing to build.
+- `site` is the finished website. Put that folder on any web server and it works, with nothing to install and nothing loaded from anywhere else.
+- `source` has the words, the photo choices and the page order.
+- `tools` turns `source` into the site, prepares photos and checks for mistakes.
+- `docs` explains how to do each job, and how the site was made.
+
+## Hand it to an AI
+
+Any AI that can open this repository should read [AGENTS.md](AGENTS.md) first. Claude Code, Codex, Cursor, Copilot and Gemini CLI do that by themselves. For the others, start with "Read AGENTS.md first". Then ask in plain words:
+
+> Add the photos in new-photos to Blu's site. Look at each one and write its label and description the way the guide says. Show me the pages before you push.
+
+> Make a new story called Down the stairs from the photos red-cape and red-gloves, after Game day.
+
+> A model asked us to take down the photo called stool. Remove it everywhere.
+
+> Blu found the original files for blur and collar. Swap them in and check every page they are on.
+
+## Do it yourself
+
+You need [Python](https://www.python.org/downloads/) 3.9 or newer. Once, in the folder: `pip install -r tools/requirements.txt`
+
+| To do this | Run or open |
+| --- | --- |
+| Add a photo | `python tools/blu.py add new-photos/photo.jpg`. It asks for the words |
+| Find a photo, or take one down | `python tools/blu.py where NAME`, `python tools/blu.py remove NAME` |
+| Change words, captions or page order | `source/issue.json`, then `python tools/blu.py build` |
+| Look at the site on this computer | `python tools/blu.py serve` |
+| Look at it on your phone, on the same Wi-Fi | `python tools/blu.py serve --phone` |
+| Check for mistakes | `python tools/blu.py check` |
+| See what changed, page by page | `python tools/shots.py --compare` |
+
+**From your phone:** open `source/issue.json` on GitHub, tap the pencil, change the words and commit. GitHub rebuilds the page and checks it in about a minute. A red cross next to the commit means something is wrong: tap it to see what.
 
 ## Put it on the NAS
 
@@ -27,31 +58,25 @@ If something else already uses port 8490, change that number in `docker-compose.
 
 If the page says 403 Forbidden, the web server isn't allowed to read the files. This fixes it: `sudo chmod -R a+rX /volume1/docker/blu`
 
-Without Docker, any web server can serve the `site` folder as it is.
-
-## Update it
+### Publish an update
 
 ```sh
 cd /volume1/docker/blu
 git pull
 ```
 
-The new version shows on the next visit. Only a change to `nginx.conf` or `docker-compose.yml` needs a restart.
+The new version shows on the next visit. Only a change to `nginx.conf` or `docker-compose.yml` needs a restart. Browsers keep photos for a week, so a photo that was swapped under the same name can take that long to change for people who were just there.
 
-## Change something
+To publish by itself, put the same two lines in **Control Panel > Task Scheduler > Create > Scheduled Task > User-defined script**, run as the user who cloned the folder. Then everything that reaches `main` goes live at the next run.
 
-| To change | Look in |
-| --- | --- |
-| Words, page order, layout | `site/index.html` |
-| Blu's email | `site/index.html` and `site/mag.js` |
-| Photos | `site/img`, with small versions under the same names in `site/th` |
-| The looks and sets in Up close | `site/look.js` |
-| Cut-outs and fabrics | `site/cut` and `site/fab` |
-| 3D pieces | `site/m` |
-| Page turning, picture viewer, inquiry form | `site/mag.js` |
-| Collage and scrapbook | `site/table.js` |
+### Undo an update
 
-Browsers keep photos for a week. If a replaced photo has to show right away, give it a new file name.
+```sh
+git log --oneline          # find the last good version
+git checkout THAT-VERSION -- site
+```
+
+`git checkout main -- site` puts the newest version back. Do that before the next `git pull`.
 
 ## Credits
 
