@@ -36,7 +36,7 @@ python tools/blu.py check             # finds missing files, bad links, uneven p
 python tools/shots.py --compare       # photographs the pages that changed since the last commit
 ```
 
-Then open `shots/changed-phone.jpg` and `shots/changed-computer.jpg` and look at them. Only the pages you meant to change should be there. Check that no title covers a face, no caption is cut, and the garment is still in frame. The tools cannot see any of that.
+The last one takes two or three minutes, so run it in the background if your tool cuts long commands short. Then open `shots/changed-phone.jpg` and `shots/changed-computer.jpg` and look at them. Only the pages you meant to change should be there. Check that no title covers a face, no caption is cut, and the garment is still in frame. The tools cannot see any of that.
 
 Commit in plain words that say what a visitor would notice, like "Add four photos from the desert shoot". A push to `main` can go live, so push only finished work.
 

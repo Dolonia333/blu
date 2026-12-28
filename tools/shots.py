@@ -5,7 +5,7 @@
   python tools/shots.py --page queen    one story, at full size
   python tools/shots.py --compare       only the pages that changed since the last commit
 
-It reports words that are cut off or sit on top of each other, buttons out of reach, files that
+The first and last take two or three minutes. It reports words that are cut off or sit on top of each other, buttons out of reach, files that
 fail to load, and script errors. The pictures land in shots/. Open them and look: the report
 cannot tell whether a page is beautiful, or whether somebody's face is behind the title.
 
@@ -122,9 +122,11 @@ def open_page(b, url, size, trouble, at=''):
 
 def shoot(g, wanted=''):
     """One picture for each screenful: a page on a phone, a spread on a computer."""
-    from PIL import Image
+    from PIL import Image, ImageChops
+    look = lambda: Image.open(io.BytesIO(g.screenshot())).convert('RGB')
     stops = g.evaluate('''() => { const two = matchMedia('(min-width:900px) and (min-aspect-ratio:11/10)').matches;
-      return [...document.querySelectorAll(two ? '.spread' : '.page')].map((e, i) => { const p = e.matches('.page') ? [e] : [...e.children]; return { i, n: p.map(x => x.dataset.p).join('-'), t: p.map(x => x.dataset.t || x.id).filter(Boolean)[0] || '', ids: p.map(x => x.id).filter(Boolean) }; }); }''')
+      return [...document.querySelectorAll(two ? '.spread' : '.page')].map((e, i) => { const p = e.matches('.page') ? [e] : [...e.children]; return { i, n: p.map(x => x.dataset.p).join('-'), t: p.map(x => x.dataset.t || x.id).filter(Boolean)[0] || '', ids: p.map(x => x.id).filter(Boolean),
+        what: p.map(x => (x.querySelector('h2')?.textContent || '') + (x.querySelector('img')?.getAttribute('src') || '')).join() }; }); }''')
     if wanted:
         title = g.evaluate('id => document.getElementById(id)?.closest(".page")?.dataset.t || ""', wanted)
         stops = [s for s in stops if wanted in s['ids'] or (title and s['t'] == title) or wanted in s['n'].split('-')]
@@ -133,12 +135,18 @@ def shoot(g, wanted=''):
     out = []
     for s in stops:
         g.evaluate('i => { const m = document.getElementById("mag"); m.scrollTo({ left: i * m.clientWidth, behavior: "instant" }); }', s['i'])
-        g.wait_for_timeout(260)
+        g.wait_for_timeout(150)
         g.evaluate('''() => Promise.all([...document.querySelectorAll('.page.on img')].filter(i => i.src).map(i => i.decode().catch(() => {})))''')
-        if 'round' in s['ids']:
-            g.wait_for_timeout(6000)
-        g.wait_for_timeout(120)
-        out.append((f'{s["n"]} {s["t"]}'.strip(), Image.open(io.BytesIO(g.screenshot())).convert('RGB')))
+        g.wait_for_timeout(60)
+        im = look()
+        if {'round', 'runway'} & set(s['ids']):  # 3D takes a moment to load, and moves before it rests
+            g.wait_for_timeout(2500)
+            for _ in range(20):
+                before, im = im, look()
+                if max(high for _, high in ImageChops.difference(before, im).getextrema()) < 12:
+                    break
+                g.wait_for_timeout(700)
+        out.append((f'{s["n"]} {s["t"]}'.strip(), im, s['what']))
     return out
 
 
@@ -149,7 +157,7 @@ def sheet(shots, name, across, scale):
     rows = -(-len(shots) // across)
     page = Image.new('RGB', (cell * min(across, len(shots)) + 10, tall * rows + 10), '#d4d5d3')
     pen = ImageDraw.Draw(page)
-    for i, (label, im) in enumerate(shots):
+    for i, (label, im, *_) in enumerate(shots):
         x, y = 10 + i % across * cell, 10 + i // across * tall
         page.paste(im.resize((w, h), Image.LANCZOS), (x, y))
         pen.text((x, y + h + 3), label[:max(6, w // 6)], fill='#0b0b0c')
@@ -160,23 +168,35 @@ def sheet(shots, name, across, scale):
 
 def compare(b, a):
     """Photograph the last commit and the site as it is now, and show the pages that differ."""
+    from difflib import SequenceMatcher
     from PIL import Image, ImageChops
     pack = subprocess.run(['git', 'archive', a.since, 'site'], cwd=blu.ROOT, capture_output=True)
     if pack.returncode:
         sys.exit(f'git could not read the version called {a.since}.')
     with tempfile.TemporaryDirectory() as t:
-        tarfile.open(fileobj=io.BytesIO(pack.stdout)).extractall(t)
+        tarfile.open(fileobj=io.BytesIO(pack.stdout)).extractall(t, **({'filter': 'data'} if hasattr(tarfile, 'data_filter') else {}))
         for size in ('phone', 'computer'):
-            old, new = (shoot(open_page(b, host(f), SIZES[size], [], a.at)) for f in (Path(t) / 'site', blu.SITE))
-            pairs, names = [], []
-            for i in range(max(len(old), len(new))):
-                x, y = (s[i] if i < len(s) else ('nothing here', Image.new('RGB', SIZES[size], '#888')) for s in (old, new))
+            old, new = [], []
+            for shots, folder in ((old, Path(t) / 'site'), (new, blu.SITE)):
+                g = open_page(b, host(folder), SIZES[size], [], a.at)
+                g.add_style_tag(content='.page > footer, #line { visibility: hidden } *, *::before { animation: none !important }')  # page numbers move when a page is added
+                shots += shoot(g)
+                g.context.close()
+            pairs, names, blank = [], [], Image.new('RGB', SIZES[size], '#888')
+
+            def differs(x, y):
                 diff = ImageChops.difference(x[1], y[1]).convert('L').point(lambda v: 255 if v > 24 else 0)
-                share = diff.histogram()[255] / (diff.width * diff.height)
-                if share > .0005:
-                    pairs += [('was ' + x[0], x[1]), ('now ' + y[0], y[1])]
-                    names.append(f'{y[0]} ({share:.1%})')
-            print(f'{size}: {len(names)} of {len(new)} changed' + (': ' + ', '.join(names[:12]) + (' ...' if len(names) > 12 else '') if names else ''))
+                return diff.histogram()[255] / (diff.width * diff.height) > .0005
+
+            # line the two versions up by what is on each page, so a new story doesn't count every page after it
+            for kind, a0, a1, b0, b1 in SequenceMatcher(None, [x[2] for x in old], [y[2] for y in new], False).get_opcodes():
+                for k in range(max(a1 - a0, b1 - b0)):
+                    x = old[a0 + k] if a0 + k < a1 else ('nothing', blank)
+                    y = new[b0 + k] if b0 + k < b1 else ('nothing', blank)
+                    if kind != 'equal' or differs(x, y):
+                        pairs += [('was ' + x[0], x[1]), ('now ' + y[0], y[1])]
+                        names.append(f'new: {y[0]}' if x[1] is blank else f'gone: {x[0]}' if y[1] is blank else y[0])
+            print(f'{size}: {len(names)} changed, out of {len(new)}' + (': ' + ', '.join(names[:12]) + (' ...' if len(names) > 12 else '') if names else ''))
             if pairs:
                 sheet(pairs[:48], f'changed-{size}', 8 if size == 'phone' else 4, .55 if size == 'phone' else .36)
 
@@ -216,7 +236,7 @@ def main():
                 g.evaluate(ROUND)
                 g.wait_for_timeout(2500)
             if a.page:
-                mine = {n for label, _ in shots for n in label.split()[0].split('-')}
+                mine = {n for label, *_ in shots for n in label.split()[0].split('-')}
                 found, notes = ([line for line in lines if line.split()[1].rstrip(':') in mine] for lines in (found, notes))
             trouble = list(dict.fromkeys(trouble + found))
             for line in trouble:
