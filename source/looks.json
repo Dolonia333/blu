@@ -1,0 +1,159 @@
+[
+  {
+    "photo": "court",
+    "name": "The queen and her king",
+    "background": "#2b2c2f",
+    "details": [
+      { "name": "The halo", "note": "Heart-topped pins, fanned out behind her hair like light behind a saint.", "x": 0.427, "y": 0.105, "zoom": 2.5 },
+      { "name": "The ruff", "note": "A royal collar, folded out of playing cards.", "x": 0.427, "y": 0.285, "zoom": 3 },
+      {
+        "name": "The corset",
+        "note": "Black, boned and dotted with studs, over a blouse with sleeves full enough for a court.",
+        "x": 0.42,
+        "y": 0.385,
+        "zoom": 2.8
+      },
+      { "name": "The belts", "note": "Woven gold, then a string of coins. One was never going to be enough.", "x": 0.4, "y": 0.48, "zoom": 3 },
+      { "name": "The shawl", "note": "Beaded paisley, tied at the hip and left to fall as a skirt, fringe and all.", "x": 0.42, "y": 0.64, "zoom": 2 },
+      {
+        "name": "The staff",
+        "note": "Tinsel up the pole, a hand of cards at the top, and a red heart over the lot.",
+        "x": 0.22,
+        "y": 0.32,
+        "zoom": 2.6
+      },
+      { "name": "His crown", "note": "Snipped from the same deck.", "x": 0.71, "y": 0.06, "zoom": 3 },
+      { "name": "His jacket", "note": "Cards laid like armor plates, right down to the cuffs.", "x": 0.68, "y": 0.31, "zoom": 2.3 },
+      { "name": "The pose", "note": "She plants the staff and lifts her chin. He keeps one hand on the sword.", "x": 0.5, "y": 0.5, "zoom": 1 }
+    ]
+  },
+  {
+    "photo": "zips",
+    "name": "Nothing matches, all of it agrees",
+    "background": "#f4f8f8",
+    "details": [
+      { "name": "The earrings", "note": "Yellow, to match the bikini top.", "x": 0.517, "y": 0.133, "zoom": 3.2 },
+      { "name": "The sleeves", "note": "Zippers, row after row of them, sewn side by side.", "x": 0.27, "y": 0.16, "zoom": 2.2 },
+      {
+        "name": "The knit",
+        "note": "A striped sweater cropped to the ribs. The zippers grow out of its shoulders.",
+        "x": 0.44,
+        "y": 0.205,
+        "zoom": 2.5
+      },
+      { "name": "The skirts", "note": "Two pleated minis, khaki over blush, with the hems left raw.", "x": 0.46, "y": 0.43, "zoom": 2.2 },
+      { "name": "One leg", "note": "Sheer stripe to the knee, then a sock in sand and gold.", "x": 0.42, "y": 0.66, "zoom": 2.3 },
+      { "name": "The other leg", "note": "A thigh-high in teal and yellow.", "x": 0.547, "y": 0.63, "zoom": 2.3 },
+      { "name": "The skates", "note": "Leopard high-tops on orange wheels.", "x": 0.515, "y": 0.885, "zoom": 2.7 },
+      { "name": "The pose", "note": "Arms up to frame the face, hips pushed off center.", "x": 0.5, "y": 0.5, "zoom": 1 }
+    ]
+  },
+  {
+    "photo": "blu",
+    "name": "Measured",
+    "background": "#a53a2c",
+    "details": [
+      { "name": "The hat", "note": "Black fur, pulled low.", "x": 0.48, "y": 0.08, "zoom": 2.2 },
+      { "name": "The gold", "note": "Fine chains, and nothing louder.", "x": 0.477, "y": 0.25, "zoom": 3.2 },
+      {
+        "name": "The corset",
+        "note": "Measuring tapes, laid side by side and closed with hooks. You can still read the numbers.",
+        "x": 0.5,
+        "y": 0.375,
+        "zoom": 2.2
+      },
+      {
+        "name": "The hem",
+        "note": "The ends are looped and left loose, as if it had only just come off the table.",
+        "x": 0.36,
+        "y": 0.455,
+        "zoom": 3.2
+      },
+      { "name": "The tails", "note": "Longer tapes run from the waist to the floor, and then keep going.", "x": 0.63, "y": 0.74, "zoom": 2.3 },
+      { "name": "The tights", "note": "Blue fishnet, scattered with crystals.", "x": 0.47, "y": 0.7, "zoom": 2.5 },
+      { "name": "The pose", "note": "Hands behind her back, no shoes. Nothing gets in the way of the corset.", "x": 0.5, "y": 0.5, "zoom": 1 }
+    ]
+  },
+  {
+    "photo": "flowers",
+    "name": "The garden",
+    "background": "#12536f",
+    "details": [
+      { "name": "The hair", "note": "Brushed out until it is as wide as the pose.", "x": 0.58, "y": 0.17, "zoom": 2 },
+      { "name": "The dress", "note": "Soft jersey the color of sand, pulled in and tied.", "x": 0.53, "y": 0.31, "zoom": 2.4 },
+      { "name": "The corset", "note": "Tapestry, with moss growing out of it.", "x": 0.515, "y": 0.385, "zoom": 3 },
+      { "name": "The flowers", "note": "Petals made of yarn, in orange, teal and pink.", "x": 0.59, "y": 0.5, "zoom": 2.6 },
+      { "name": "The cuffs", "note": "Green netting, frilled at the wrist.", "x": 0.87, "y": 0.435, "zoom": 2.8 },
+      { "name": "The shoes", "note": "Velvet platforms, tied up the ankle with cord.", "x": 0.6, "y": 0.69, "zoom": 2.7 },
+      { "name": "The pose", "note": "One elbow up, one foot out behind her, balanced like a branch.", "x": 0.5, "y": 0.5, "zoom": 1 }
+    ]
+  },
+  {
+    "photo": "coat",
+    "name": "Set down like a doll",
+    "background": "#eceae9",
+    "details": [
+      { "name": "The hat", "note": "Fur, about the size of a storm cloud.", "x": 0.515, "y": 0.085, "zoom": 2.5 },
+      { "name": "The scarf", "note": "Narrow, printed, and long enough to pass the pockets.", "x": 0.555, "y": 0.4, "zoom": 2.1 },
+      { "name": "The sleeves", "note": "Cut like balloons and caught at the wrist.", "x": 0.36, "y": 0.49, "zoom": 2.2 },
+      {
+        "name": "The skirts",
+        "note": "Check over navy pleats over silver, each layer a little longer than the one above.",
+        "x": 0.545,
+        "y": 0.67,
+        "zoom": 2.2
+      },
+      { "name": "The tights", "note": "Red. The one loud color in the picture.", "x": 0.41, "y": 0.84, "zoom": 2.6 },
+      { "name": "The shoes", "note": "Burgundy slingbacks.", "x": 0.42, "y": 0.945, "zoom": 3 },
+      {
+        "name": "The pose",
+        "note": "Shoulders down, arms heavy, toes turned in. She stands as if somebody put her there.",
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1
+      }
+    ]
+  },
+  {
+    "photo": "patch",
+    "name": "Half a blazer",
+    "background": "#bf8f2b",
+    "details": [
+      { "name": "The hat", "note": "Soft, black, tipped to the back.", "x": 0.525, "y": 0.1, "zoom": 2.6 },
+      { "name": "The shirt", "note": "Black lace, with turquoise down the front.", "x": 0.42, "y": 0.29, "zoom": 2.6 },
+      { "name": "The blazer", "note": "Red check, and only half of it.", "x": 0.53, "y": 0.32, "zoom": 2.1 },
+      { "name": "The bows", "note": "Where the back should be, black satin bows.", "x": 0.635, "y": 0.27, "zoom": 2.8 },
+      { "name": "The patchwork", "note": "Gingham, madras and plaid, pieced into one baggy shape.", "x": 0.47, "y": 0.57, "zoom": 2.1 },
+      { "name": "The boots", "note": "Flat green lace-ups, with the laces left to trail.", "x": 0.42, "y": 0.855, "zoom": 2.4 },
+      { "name": "The pose", "note": "A hand in the pocket, weight back, eyes on you.", "x": 0.5, "y": 0.5, "zoom": 1 }
+    ]
+  },
+  {
+    "photo": "rabbit",
+    "name": "The rabbit",
+    "background": "#6f2a1a",
+    "details": [
+      { "name": "The ears", "note": "One folds over the head, one falls past the shoulder.", "x": 0.47, "y": 0.19, "zoom": 2.1 },
+      { "name": "The charm", "note": "A bead hangs from the tip of the ear, worn like an earring.", "x": 0.765, "y": 0.35, "zoom": 3.4 },
+      { "name": "The mask", "note": "Green knit, open for the eyes and nothing else.", "x": 0.585, "y": 0.235, "zoom": 3 },
+      { "name": "The collar", "note": "Frills of knitting in moss and old gold.", "x": 0.55, "y": 0.335, "zoom": 2.5 },
+      { "name": "The bows", "note": "Satin ribbon tied through the cloth: the pocket, the lapel, the cuffs.", "x": 0.4, "y": 0.47, "zoom": 2.6 },
+      { "name": "The jacket", "note": "A windowpane suit jacket, the one straight face in the room.", "x": 0.56, "y": 0.62, "zoom": 1.9 },
+      { "name": "The pose", "note": "One wrist held across the waist, one eye on the door.", "x": 0.5, "y": 0.5, "zoom": 1 }
+    ]
+  },
+  {
+    "photo": "moss",
+    "name": "Gone green",
+    "background": "#34380e",
+    "details": [
+      { "name": "The hair", "note": "Chopped short, with the fringe well above the brow.", "x": 0.48, "y": 0.255, "zoom": 2.4 },
+      { "name": "The eyes", "note": "Shadow in the same acid green as the velvet behind her.", "x": 0.475, "y": 0.335, "zoom": 3.2 },
+      { "name": "The shrug", "note": "Tinsel yarn, shaggy as a bank of moss.", "x": 0.32, "y": 0.55, "zoom": 2 },
+      { "name": "The corset", "note": "Sheer green, with every seam on show.", "x": 0.495, "y": 0.6, "zoom": 2.5 },
+      { "name": "The beads", "note": "Wooden beads, slung around the hips.", "x": 0.53, "y": 0.885, "zoom": 2.8 },
+      { "name": "The skirt", "note": "Green lace over darker green, so the pattern lights up.", "x": 0.47, "y": 0.95, "zoom": 2.4 },
+      { "name": "The pose", "note": "Straight on, arms down. She could have grown there.", "x": 0.5, "y": 0.5, "zoom": 1 }
+    ]
+  }
+]

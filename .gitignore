@@ -1,3 +1,13 @@
+# what the tools make for looking at
+shots/
+__pycache__/
+.venv/
+
+# photos waiting to be added. The originals stay off GitHub, because they carry the place they were taken
+new-photos/*
+!new-photos/README.md
+
+# Synology and desktop clutter
 @eaDir/
 #recycle/
 .DS_Store

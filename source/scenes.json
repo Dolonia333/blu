@@ -1,0 +1,59 @@
+[
+  {
+    "photo": "flowers",
+    "name": "A hillside, indoors",
+    "text": "A mound of moss, red cloth poured down the steps, sunflowers and daisies, and one flat blue sky.",
+    "look": ["#d9a766", "#c9541b", "#ab972d", "#01221a"],
+    "set": ["#00516b", "#802611", "#42160a", "#da9723", "#f2d69e"],
+    "phoneFocus": "50% 3%"
+  },
+  {
+    "photo": "organza",
+    "name": "Velvet weather",
+    "text": "Blue velvet swagged across lilac paper, gold velvet thrown over the plinth. Every color in the room is there to make the pink look pinker.",
+    "look": ["#d8b3bb", "#e6dade", "#0b1112"],
+    "set": ["#885793", "#b68ec0", "#176c93", "#c3ae2a", "#967513"],
+    "phoneFocus": "50% 28%"
+  },
+  {
+    "photo": "doll",
+    "name": "The dollhouse",
+    "text": "Teal damask to the floor, then a slab of yellow. The red socks needed somewhere to glow.",
+    "look": ["#100c18", "#8a0f23", "#d2a344", "#d1c5ad"],
+    "set": ["#ecc959", "#195c68", "#2b8590", "#6ab4b3", "#d7a833"],
+    "phoneFocus": "50% 75%"
+  },
+  {
+    "photo": "crown",
+    "name": "Behind the curtain",
+    "text": "Red, silver, brocade and blue, hung side by side like the wings of a theater. A checked box to sulk on.",
+    "look": ["#766a5e", "#2b2026", "#9f3927", "#a89a8a"],
+    "set": ["#2f5f76", "#691614", "#ac2d28", "#123e55", "#704c39"],
+    "phoneFocus": "50% 68%"
+  },
+  {
+    "photo": "moss",
+    "name": "All one green",
+    "text": "A wall of mottled green velvet, so the clothes seem to grow straight out of it. Look at the eyeshadow: same green.",
+    "look": ["#37553f", "#554b26", "#2f5a24", "#a9b321"],
+    "set": ["#141e03", "#263403", "#484107", "#4e5d0f", "#6f7a18"],
+    "phoneFocus": "50% 66%"
+  },
+  {
+    "photo": "pond",
+    "name": "The edge of the pond",
+    "text": "A real garden this time, late in the day. The umbrella brought flowers of its own.",
+    "look": ["#deccb0", "#b65a7a", "#cbb132", "#462743"],
+    "set": ["#8396a3", "#a8b4b9", "#4d4420", "#8c5438", "#8a7b26"],
+    "focus": "52% 60%",
+    "phoneFocus": "50% 88%"
+  },
+  {
+    "photo": "post",
+    "name": "One goalpost",
+    "text": "No crowd, no field, only a goalpost and a sky the same green-blue as the jersey.",
+    "look": ["#b0cabe", "#89b8ab", "#30322e", "#b39256"],
+    "set": ["#1f738a", "#3d9995", "#b89f58", "#cac7a2", "#83723e"],
+    "focus": "82% 50%"
+  }
+]

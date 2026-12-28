@@ -1,0 +1,55 @@
+[
+  {
+    "model": "jacket",
+    "photo": "laugh",
+    "name": "The card jacket",
+    "text": "Playing cards, overlapped like armor and stitched down to the cuffs.",
+    "thumb": "cl/top-jacket.webp"
+  },
+  {
+    "model": "corset",
+    "photo": "blu",
+    "name": "The tape corset",
+    "text": "Measuring tapes side by side, closed with hooks. The numbers still read.",
+    "thumb": "cl/top-corset.webp"
+  },
+  {
+    "model": "shawl-skirt",
+    "photo": "court",
+    "name": "The paisley shawl",
+    "text": "Beads, mirrors and a knotted fringe, tied to fall off one hip.",
+    "thumb": "cl/bottom-shawl-skirt.webp"
+  },
+  { "model": "skate", "photo": "zips", "name": "The leopard skate", "text": "High-top, block heel, orange wheels.", "thumb": "cl/shoes-skate.webp" },
+  {
+    "model": "feather",
+    "photo": "feather",
+    "name": "The feather bodice",
+    "text": "The cover look, down to the last quill.",
+    "thumb": "cl/top-feather.webp"
+  },
+  {
+    "model": "rabbit-hood",
+    "photo": "rabbit",
+    "name": "The rabbit hood",
+    "text": "Two ears, a knitted ruff, and a charm hanging off the tip.",
+    "thumb": "cl/head-rabbit-hood.webp"
+  },
+  { "model": "brocade-crown", "photo": "crown", "name": "The brocade crown", "text": "A jester got promoted.", "thumb": "cl/head-brocade-crown.webp" },
+  {
+    "model": "pleated-skirt",
+    "photo": "zips",
+    "name": "The two minis",
+    "text": "Khaki over blush, raw at every edge.",
+    "thumb": "cl/bottom-pleated-skirt.webp"
+  },
+  { "model": "ruffle-bag", "photo": "bag", "name": "The ruffled bag", "text": "More ruffle than bag.", "thumb": "cl/hand-ruffle-bag.webp" },
+  {
+    "model": "flower-umbrella",
+    "photo": "garden",
+    "name": "The flower umbrella",
+    "text": "A garden on the outside, black on the inside.",
+    "thumb": "cl/hand-flower-umbrella.webp"
+  },
+  { "model": "boot", "photo": "patch", "name": "The green boot", "text": "Flat, soft and never quite laced.", "thumb": "cl/shoes-boot.webp" }
+]

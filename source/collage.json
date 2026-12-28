@@ -1,0 +1,41 @@
+{
+  "computer": [
+    { "photo": "feather", "shape": "arch", "left": 3.5, "top": 25, "width": 20, "ratio": 0.66, "turn": 0, "focus": "50% 20%" },
+    { "photo": "gems", "shape": "circle", "left": 26, "top": 4.5, "width": 14.5, "ratio": 1, "turn": 0, "focus": "50% 35%" },
+    { "photo": "organza", "shape": "tall", "left": 43, "top": -3, "width": 8.5, "ratio": 0.36, "turn": 0, "focus": "48% 30%" },
+    { "photo": "court", "shape": "heart", "left": 54, "top": 4, "width": 19, "ratio": 1.06, "turn": -5, "focus": "38% 14%" },
+    { "photo": "horse", "shape": "burst", "left": 82, "top": 3, "width": 15.5, "ratio": 1, "turn": 0, "focus": "60% 12%" },
+    { "photo": "lunch", "shape": "pill", "left": 25.5, "top": 33.5, "width": 23, "ratio": 2.2, "turn": 0, "focus": "60% 30%" },
+    { "photo": "rabbit", "shape": "diamond", "left": 52, "top": 31, "width": 16, "ratio": 0.86, "turn": 0, "focus": "55% 18%" },
+    { "photo": "knit", "shape": "pinked", "left": 70, "top": 33.5, "width": 25, "ratio": 1.45, "turn": 3, "focus": "40% 42%" },
+    { "photo": "garden", "shape": "button", "left": 36, "top": 53, "width": 15.5, "ratio": 1, "turn": 0, "focus": "42% 12%" },
+    { "photo": "doll", "shape": "stamp", "left": 25, "top": 53.5, "width": 11.5, "ratio": 0.76, "turn": -4, "focus": "45% 30%" },
+    { "photo": "patch", "shape": "arch", "left": 84, "top": 62, "width": 17.5, "ratio": 0.74, "turn": 0, "focus": "50% 16%" },
+    { "photo": "post", "shape": "plain", "left": 52, "top": 70, "width": 22, "ratio": 1.55, "turn": 0, "focus": "46% 24%" },
+    { "photo": "beads", "shape": "spade", "left": 41, "top": 81, "width": 10, "ratio": 1, "turn": 8, "focus": "45% 90%" },
+    { "cutout": "p-pink", "left": 13, "top": 66, "width": 24, "turn": 0 },
+    { "cutout": "p-zips", "left": 73.5, "top": 45, "width": 15, "turn": 3 },
+    { "cutout": "skate", "left": 89, "top": 33, "width": 9.5, "turn": 12 },
+    { "cutout": "yarn1", "left": 66.5, "top": 27, "width": 5, "turn": 0 },
+    { "cutout": "sunflower", "left": 21, "top": 24, "width": 5.5, "turn": 0 },
+    { "cutout": "heartfan", "left": 48, "top": 25, "width": 7, "turn": -12 },
+    { "cutout": "p-devil", "left": 55.5, "top": 77.5, "width": 9, "turn": -6 }
+  ],
+  "phone": [
+    { "photo": "organza", "shape": "tall", "left": 85, "top": -3, "width": 18, "ratio": 0.36, "turn": 0, "focus": "48% 30%" },
+    { "photo": "gems", "shape": "circle", "left": 50, "top": 12.5, "width": 32, "ratio": 1, "turn": 0, "focus": "50% 35%" },
+    { "photo": "feather", "shape": "arch", "left": -3, "top": 15, "width": 47, "ratio": 0.7, "turn": 0, "focus": "50% 20%" },
+    { "photo": "court", "shape": "heart", "left": 47, "top": 29, "width": 46, "ratio": 1.06, "turn": -5, "focus": "38% 14%" },
+    { "photo": "lunch", "shape": "pill", "left": 36, "top": 53, "width": 56, "ratio": 2.2, "turn": 0, "focus": "60% 30%" },
+    { "photo": "horse", "shape": "burst", "left": -7, "top": 51, "width": 40, "ratio": 1, "turn": 0, "focus": "60% 12%" },
+    { "photo": "knit", "shape": "pinked", "left": 51, "top": 68, "width": 54, "ratio": 1.4, "turn": 4, "focus": "40% 42%" },
+    { "photo": "garden", "shape": "button", "left": 3, "top": 74.5, "width": 33, "ratio": 1, "turn": 0, "focus": "42% 12%" },
+    { "photo": "rabbit", "shape": "diamond", "left": 32, "top": 79, "width": 32, "ratio": 0.86, "turn": 0, "focus": "55% 18%" },
+    { "cutout": "p-zips", "left": 66, "top": 60, "width": 29, "turn": 3 },
+    { "cutout": "p-pink", "left": 13, "top": 57, "width": 44, "turn": 0 },
+    { "cutout": "skate", "left": 82, "top": 31, "width": 19, "turn": 12 },
+    { "cutout": "yarn1", "left": 41, "top": 27, "width": 12, "turn": 0 },
+    { "cutout": "heartfan", "left": 25, "top": 50, "width": 17, "turn": -12 },
+    { "cutout": "sunflower", "left": 34, "top": 72, "width": 11, "turn": 0 }
+  ]
+}

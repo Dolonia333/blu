@@ -1,0 +1,428 @@
+[
+  {
+    "name": "post",
+    "label": "Shoulder pads and bangles",
+    "color": "Blue",
+    "alt": "Model in football shoulder pads, a pale blue tank and stacked bangles, standing under a goalpost against a deep blue sky",
+    "size": [2048, 1536],
+    "focus": "46% 24%"
+  },
+  {
+    "name": "zips",
+    "label": "Zipper sleeves and roller skates",
+    "color": "White",
+    "alt": "Model with cropped platinum hair in a striped knit with sleeves built from colored zippers, layered pleated minis, mismatched striped socks and leopard roller skates",
+    "size": [1350, 1800],
+    "focus": "50% 10%"
+  },
+  {
+    "name": "devil",
+    "label": "Horns and red paint",
+    "color": "Red",
+    "alt": "Close portrait of a model with skin lit and painted red, black horns and her tongue out, on red",
+    "size": [1349, 1800],
+    "shuffle": false
+  },
+  {
+    "name": "garden",
+    "label": "The flower umbrella",
+    "color": "Blue",
+    "alt": "Model in a sheer floral blouse holding an umbrella covered in moss, magnolias, lilies and trailing green cord, against a blue sky",
+    "size": [1267, 1900]
+  },
+  {
+    "name": "pink",
+    "label": "Pink tights, blue tulle",
+    "color": "Yellow",
+    "alt": "Model kneeling on a yellow backdrop in a dark blue tulle bubble dress, hot pink tights and paisley platform heels",
+    "size": [2000, 1500],
+    "focus": "35% 25%"
+  },
+  {
+    "name": "hair",
+    "label": "A jacket of hair",
+    "color": "White",
+    "alt": "Black and white photo of a model in a jacket covered in long wavy hair, a fringed leather mini and knee-high stockings",
+    "size": [1349, 1800]
+  },
+  {
+    "name": "laugh",
+    "label": "Queen of Hearts, with sword",
+    "color": "Dark",
+    "alt": "A laughing queen with a halo of heart pins rests a sword on the shoulder of a man in a jacket covered in playing cards",
+    "size": [1586, 1371],
+    "focus": "45% 20%"
+  },
+  {
+    "name": "scarf",
+    "label": "Embroidered scarf and fringe",
+    "color": "Red",
+    "alt": "Close portrait of a man in an embroidered headscarf and tapestry vest hung with black and peach fringe, on red",
+    "size": [1425, 1900]
+  },
+  {
+    "name": "flowers",
+    "label": "Yarn flowers and moss",
+    "color": "Blue",
+    "alt": "Model with big red curls among moss and sunflowers, in a tan dress and floral corset covered in flowers made of yarn",
+    "size": [1349, 1800],
+    "focus": "58% 14%"
+  },
+  {
+    "name": "rabbit",
+    "label": "Rabbit hood and bows",
+    "color": "Red",
+    "alt": "Model tilting his head in a green rabbit-eared hood, knitted ruffle collar and dark checked jacket tied with green bows",
+    "size": [1425, 1900],
+    "focus": "55% 18%"
+  },
+  {
+    "name": "feather",
+    "label": "Feathers in the dunes",
+    "color": "Earth",
+    "alt": "Model with a huge halo of honey curls in a golden feathered bodice and cream lace skirt, one hand raised, on sand dunes",
+    "size": [1200, 1800]
+  },
+  {
+    "name": "organza",
+    "label": "Pink organza, blue velvet",
+    "color": "Blue",
+    "alt": "Model crouching in a sheer pink puff-sleeved dress and dark tights in front of a hung blue velvet cloth",
+    "size": [1350, 1800],
+    "focus": "48% 16%"
+  },
+  {
+    "name": "patch",
+    "label": "Patchwork plaid skirt",
+    "color": "Yellow",
+    "alt": "Model in a black beret, half a red checked blazer tied with black bows, a patchwork plaid skirt and green boots on yellow",
+    "size": [1123, 1693],
+    "focus": "50% 12%"
+  },
+  {
+    "name": "gems",
+    "label": "Pink gems, coral hair",
+    "color": "Red",
+    "alt": "Close portrait of a model with coral red hair and pink gems scattered across the nose and cheeks",
+    "size": [1008, 1411],
+    "focus": "50% 35%"
+  },
+  {
+    "name": "angel",
+    "label": "White wings",
+    "color": "Dark",
+    "alt": "Model with long silver hair and large white feathered wings sitting on the floor in fringe and lace",
+    "size": [1008, 1310]
+  },
+  {
+    "name": "crown",
+    "label": "Brocade and a pointed crown",
+    "color": "Red",
+    "alt": "Model with crossed arms and a pout in a pointed brocade crown, red corset and tasseled trousers in front of draped curtains",
+    "size": [1350, 1800],
+    "focus": "48% 32%"
+  },
+  {
+    "name": "kick",
+    "label": "Denim and red tights",
+    "color": "White",
+    "alt": "Model kicking one leg out in a denim jacket, printed neck scarf, red tights and black platform shoes",
+    "size": [1800, 1800],
+    "shuffle": false
+  },
+  {
+    "name": "moss",
+    "label": "Moss shag shrug and lace",
+    "color": "Green",
+    "alt": "Model in a shaggy moss-green shrug, sheer green corset top and lace skirt before green velvet",
+    "size": [1349, 1800],
+    "focus": "48% 30%"
+  },
+  {
+    "name": "team",
+    "label": "Game day squad",
+    "color": "Blue",
+    "alt": "Nine models posed as a squad on a football field in cropped Afropop tees, pleated orange and blue skirts, with metallic pom-poms in front",
+    "size": [1080, 838],
+    "shuffle": false
+  },
+  {
+    "name": "shirts",
+    "label": "A skirt built from shirts",
+    "color": "Dark",
+    "alt": "Model with cropped blond hair spreading a skirt pieced from a striped shirt, a plaid shirt and a necktie",
+    "size": [1080, 1442],
+    "shuffle": false
+  },
+  {
+    "name": "hug",
+    "label": "Butter yellow on blue",
+    "color": "Blue",
+    "alt": "Laughing model hugging herself in a butter yellow cropped top and shorts with dark tights on blue",
+    "size": [1349, 1800],
+    "shuffle": false
+  },
+  {
+    "name": "horse",
+    "label": "Painted horse shirt",
+    "color": "Dark",
+    "alt": "Man in a rose-print silk headscarf and an open orange shirt printed with painted horses, reaching out to one side",
+    "size": [1350, 1800],
+    "focus": "60% 12%"
+  },
+  {
+    "name": "doll",
+    "label": "Beaded doll dress",
+    "color": "Yellow",
+    "alt": "Model posed like a jointed doll against blue damask curtains in a beaded black dress and dark red knee socks",
+    "size": [1349, 1800],
+    "focus": "45% 26%"
+  },
+  {
+    "name": "family",
+    "label": "Knits and stacked gold",
+    "color": "Earth",
+    "alt": "Five models grouped on a tan backdrop in cream and brown knits, draped jersey, a beaded white scarf and gold jewelry",
+    "size": [1348, 1800],
+    "shuffle": false
+  },
+  {
+    "name": "paint",
+    "label": "Work in progress",
+    "color": "Red",
+    "alt": "Man with paint brushed over his face, neck and chest holding a loaded palette while another hand paints his cheek, on red",
+    "size": [1350, 1800],
+    "focus": "45% 40%"
+  },
+  {
+    "name": "bag",
+    "label": "Ruffled bag, daisy corset",
+    "color": "Green",
+    "alt": "Model with a round afro in a paisley jacket, daisy corset and gingham shorts holding a ruffled bag on green",
+    "size": [1080, 1442],
+    "shuffle": false
+  },
+  {
+    "name": "court",
+    "label": "Queen of Hearts, standing",
+    "color": "Dark",
+    "alt": "The queen and her card-covered companion standing, she with a red tinsel staff topped with cards, he with a sheathed sword",
+    "size": [1371, 1830],
+    "focus": "38% 14%"
+  },
+  {
+    "name": "coat",
+    "label": "Fur hat, black coat, red tights",
+    "color": "White",
+    "alt": "Model hunched forward in a black fur hat, black balloon-sleeved coat, long printed neck scarf, layered pleated skirt and red tights",
+    "size": [1008, 1512],
+    "focus": "52% 12%"
+  },
+  {
+    "name": "sleeves",
+    "label": "Folded silk sleeves",
+    "color": "Dark",
+    "alt": "Bare-shouldered man in deep shadow wearing huge sleeves covered in small folds of patterned silk",
+    "size": [1198, 1800]
+  },
+  {
+    "name": "fur",
+    "label": "Fur hood on olive",
+    "color": "Green",
+    "alt": "Model with painted white tears holding a fur hood around his face, fur at his waist, on olive green",
+    "size": [1008, 1512]
+  },
+  {
+    "name": "lunch",
+    "label": "Fur hat, chain, pizza",
+    "color": "Blue",
+    "alt": "Shirtless man in overalls, a heavy chain and a brown fur bucket hat tipping a slice of pizza into his mouth on a blue backdrop",
+    "size": [1512, 1008]
+  },
+  {
+    "name": "knit",
+    "label": "Green on green knit",
+    "color": "Green",
+    "alt": "Model crouching in heels in a green ribbed peplum top and long knit skirt against green",
+    "size": [1371, 1830]
+  },
+  {
+    "name": "xmas",
+    "label": "Christmas tree hair",
+    "color": "White",
+    "alt": "Pouting model with hair built into a Christmas tree, a sequined plaid jacket and a giant peppermint lollipop",
+    "size": [1350, 1800]
+  },
+  {
+    "name": "sash",
+    "label": "Pleats, corset and a long sash",
+    "color": "Dark",
+    "alt": "Model in a wide stance pulling a long beaded sash across her chest, in a pleated top, corset and tiered black skirt",
+    "size": [1406, 1800]
+  },
+  {
+    "name": "ears",
+    "label": "Rabbit hood, ears out",
+    "color": "Red",
+    "alt": "The rabbit-hooded model in a wide stance pulling both ears out to the side",
+    "size": [1425, 1900]
+  },
+  {
+    "name": "barn",
+    "label": "Zebra and leopard at the barn",
+    "color": "Dark",
+    "alt": "Two models at a weathered white barn, one standing in zebra print and beaded net, one crouching in a patterned hat and gold ribbons",
+    "size": [1008, 1512],
+    "shuffle": false
+  },
+  {
+    "name": "beads",
+    "label": "Beads and ribbon-tied tights",
+    "color": "Dark",
+    "alt": "Model on the floor with legs raised in red tights wrapped with yellow ribbon and a heavily beaded black top",
+    "size": [1371, 1830],
+    "focus": "40% 80%"
+  },
+  {
+    "name": "pond",
+    "label": "Umbrella by the pond",
+    "color": "Blue",
+    "alt": "Model stepping along a brick pond edge in a floral blouse, pleated sheer skirt and purple tights, umbrella overhead",
+    "size": [1200, 1800],
+    "focus": "60% 42%"
+  },
+  {
+    "name": "church",
+    "label": "Gold sleeves, church steps",
+    "color": "Dark",
+    "alt": "Model seated on stone church steps in a gold-patterned headscarf, metallic sleeves, black corset and spread black skirt",
+    "size": [1008, 1512],
+    "shuffle": false
+  },
+  {
+    "name": "bags",
+    "label": "Every bag at once",
+    "color": "Dark",
+    "alt": "Model with a large afro holding five designer bags against her body, the studio backdrop and lights in view",
+    "size": [1349, 1800]
+  },
+  {
+    "name": "kneel",
+    "label": "Queen of Hearts, seated",
+    "color": "Dark",
+    "alt": "The queen seated in a black chair while the man in the card crown and card-backed jacket kneels holding her hand",
+    "size": [1371, 1830],
+    "shuffle": false
+  },
+  {
+    "name": "collage",
+    "label": "Red stones, cut paper",
+    "color": "Earth",
+    "alt": "Collaged portrait in a dark hijab with red stones, painted blue tears and black and white cut-outs",
+    "size": [1080, 1354],
+    "focus": "50% 55%"
+  },
+  {
+    "name": "alley",
+    "label": "Plaid skirt and cap",
+    "color": "Dark",
+    "alt": "Two models lean on a yellow post in an alley at night, one in a plaid skirt and cap",
+    "size": [1080, 1624],
+    "shuffle": false
+  },
+  {
+    "name": "stool",
+    "label": "Silk scarf and cowboy boots",
+    "color": "Dark",
+    "alt": "The same look full length: the shirt half green and half orange, jeans and cowboy boots, seated on a wooden stool",
+    "size": [1425, 1900],
+    "shuffle": false
+  },
+  {
+    "name": "fringe",
+    "label": "White fringe headpiece",
+    "color": "White",
+    "alt": "Figure in a white netted headpiece with long fringe over a white fur coat, seen from behind",
+    "size": [895, 1178],
+    "shuffle": false
+  },
+  {
+    "name": "blur",
+    "label": "In motion, blue wall",
+    "color": "Blue",
+    "alt": "Dark-haired model in a strapless black dress striding past a blue wall, blurred by the speed",
+    "size": [895, 977],
+    "shuffle": false
+  },
+  {
+    "name": "leopard",
+    "label": "Animal print and a corset",
+    "color": "Earth",
+    "alt": "Model with a large afro lying back on layers of animal print in a leopard blouse and a black lace corset",
+    "size": [701, 1178],
+    "shuffle": false
+  },
+  {
+    "name": "ribbon",
+    "label": "Satin ribbon, paisley skirt",
+    "color": "Dark",
+    "alt": "Black and white photo of a model leaning back in a full-sleeved black blouse and paisley skirt, with satin bows and long ribbons",
+    "size": [895, 1178],
+    "shuffle": false
+  },
+  {
+    "name": "collar",
+    "label": "Orange shag collar",
+    "color": "Blue",
+    "alt": "Blond man sitting astride a black chair on blue in a black jacket with a shaggy orange yarn collar, shorts, ribbed socks and snow boots",
+    "size": [895, 1178],
+    "shuffle": false
+  },
+  {
+    "name": "blu",
+    "label": "Blu in a measuring tape corset",
+    "color": "Red",
+    "alt": "Blu against a red backdrop in a black fur hat, a corset made of white measuring tapes and blue fishnet tights dotted with crystals",
+    "size": [860, 1488],
+    "focus": "50% 8%"
+  },
+  {
+    "name": "western",
+    "label": "Western hat, corset, full skirt",
+    "color": "Dark",
+    "alt": "Figure in a western hat, corset and full patterned skirt on red ground at dusk",
+    "size": [895, 1178],
+    "shuffle": false
+  },
+  {
+    "name": "diner",
+    "label": "Orange beret at the diner",
+    "color": "Green",
+    "alt": "Model in an orange beret and black sweater sipping a milkshake at a green-walled diner hung with old film photos",
+    "size": [701, 1178],
+    "shuffle": false
+  },
+  {
+    "name": "side",
+    "label": "Turned on its side",
+    "color": "White",
+    "alt": "Black and white portrait turned on its side, long dark hair across the frame",
+    "size": [895, 1178],
+    "shuffle": false
+  },
+  {
+    "name": "eye",
+    "label": "Blue shadow, close up",
+    "color": "Dark",
+    "alt": "Half of a face in shadow, very close, with blue and silver eyeshadow, dark braids and a floral ruffle at the neck",
+    "size": [680, 1178],
+    "shuffle": false
+  },
+  {
+    "name": "film",
+    "label": "A still from a reel",
+    "alt": "Still from a video: a woman in a green and brown fringed coat holds a glass in a kitchen hung with paper chains and stars",
+    "size": [895, 490],
+    "index": false
+  }
+]

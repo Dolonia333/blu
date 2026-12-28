@@ -1,0 +1,321 @@
+{
+  "site": {
+    "title": "BLU, fashion designer and stylist in Oklahoma City",
+    "description": "The portfolio issue. Clothes sewn by hand, looks styled head to toe, and the sets built around them.",
+    "email": "blusview222@gmail.com"
+  },
+  "front": [
+    { "photo": "coat", "caption": "Black fur hat, balloon sleeves, red tights", "focus": "50% 20%", "words": "dark" },
+    { "contents": true }
+  ],
+  "chapters": [
+    {
+      "name": "Meet Blu",
+      "about": "Who she is, and what she makes",
+      "photo": "blu",
+      "stories": [
+        {
+          "id": "designer",
+          "title": "The designer",
+          "opensOn": 2,
+          "pages": [
+            { "photo": "blu", "caption": "Blu in a corset made of measuring tape", "focus": "50% 4%" },
+            {
+              "heading": "The designer",
+              "intro": "A fashion director and stylist in Oklahoma City who makes the clothes, dresses the model head to toe and builds the world around them.",
+              "body": "Most of what you see in these pages, Blu sewed herself. Look at how the cloth is laid: measuring tapes side by side until they make a corset, playing cards overlapped like armor, plaid on gingham on velvet until the mix is a fabric of its own. Then look for the rest of her. She picks the hat, the earrings and the odd socks, and she sets the pose down to the wrist. She plans the scene too, hours of it, matching backdrops and props to the clothes before the camera comes out. In her own words, she lands somewhere between psychotic and iconic."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Up close",
+      "about": "Her looks taken apart, piece by piece",
+      "photo": "court",
+      "stories": [
+        {
+          "id": "headtotoe",
+          "title": "Head to toe",
+          "pages": [
+            { "part": "head-to-toe", "class": "wide k duo" }
+          ]
+        },
+        {
+          "id": "scenes",
+          "title": "Setting the scene",
+          "pages": [
+            { "part": "scenes", "class": "wide k duo" }
+          ]
+        },
+        {
+          "id": "round",
+          "title": "In the round",
+          "pages": [
+            { "part": "round", "class": "wide k duo rd" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The stories",
+      "about": "Every shoot, one after another",
+      "photo": "post",
+      "stories": [
+        {
+          "id": "queen",
+          "title": "Queen of Hearts",
+          "pages": [
+            {
+              "wide": "laugh",
+              "title": "Queen of Hearts",
+              "text": "The jacket is armored in playing cards. So is the ruff. There is a sword, and the queen is having a wonderful time.",
+              "focus": "50% 20%"
+            },
+            { "photo": "court", "caption": "Heart-pin halo, card ruff, studded corset, fringed paisley skirt", "focus": "50% 40%" },
+            { "photo": "kneel", "caption": "A crown cut from the deck", "focus": "45% 60%" }
+          ]
+        },
+        {
+          "id": "zippers",
+          "title": "Made of zippers",
+          "pages": [
+            {
+              "heading": "Made of zippers",
+              "intro": "What things were before they were clothes.",
+              "body": "A sleeve can be a drawer full of zippers. A skirt can be two shirts and a necktie, still buttoned. A red blazer can stop halfway across the chest and let a bow finish the sentence. And a jacket can be made of hair, yards of it, waved and falling past the wrists. Nothing here started out as what it became.",
+              "picture": "fringe",
+              "caption": "White fringe, netted into a hood"
+            },
+            { "photo": "zips", "caption": "Zipper sleeves", "words": "dark" },
+            { "photo": "hair", "caption": "A jacket of long, waved hair", "focus": "45% 20%", "words": "dark" },
+            { "photo": "shirts", "caption": "A skirt built from shirts and a tie", "focus": "40% 40%" },
+            { "photo": "patch", "caption": "Patchwork plaid and half a red blazer", "focus": "50% 50%", "words": "dark" },
+            { "photo": "sleeves", "caption": "Sleeves built from hundreds of folds", "focus": "48% 70%" }
+          ]
+        },
+        {
+          "id": "garden",
+          "title": "Bring your own garden",
+          "pages": [
+            { "photo": "garden", "caption": "Sheer florals under a black umbrella in bloom", "focus": "45% 20%" },
+            {
+              "heading": "Bring your own garden",
+              "intro": "Moss, petals and long green tendrils, all growing out of the top of an umbrella.",
+              "picture": "pond",
+              "caption": "Purple tights at the edge of the pond"
+            },
+            { "photo": "flowers", "caption": "Yarn flowers on a corset, sunflowers on the moss", "focus": "50% 40%" },
+            { "photo": "moss", "caption": "A shrug like a mossy bank", "focus": "50% 40%" }
+          ]
+        },
+        {
+          "id": "game",
+          "title": "Game day",
+          "pages": [
+            {
+              "wide": "post",
+              "title": "Game day",
+              "text": "Shoulder pads, stacked bangles and a goalpost against the bluest sky available.",
+              "focus": "46% 20%",
+              "background": "#1f7d8f",
+              "layout": "tall"
+            },
+            {
+              "heading": "The squad",
+              "intro": "Pleated skirts, cropped tees and more pom-poms than any one school needs.",
+              "picture": "team",
+              "caption": "Nine players in orange, purple and blue"
+            },
+            { "photo": "kick", "caption": "Denim, a printed scarf and red tights", "focus": "52% 50%", "words": "dark" }
+          ]
+        },
+        {
+          "id": "mood",
+          "title": "Pick a mood",
+          "pages": [
+            { "photo": "devil", "title": "Pick a mood", "caption": "Wicked", "focus": "50% 40%", "titleStyle": "one line" },
+            {
+              "four": [
+                { "photo": "crown", "caption": "Unimpressed" },
+                { "photo": "xmas", "caption": "Still unimpressed" },
+                { "photo": "hug", "caption": "Delighted" },
+                { "photo": "angel", "caption": "Heavenly" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pink",
+          "title": "Hot pink",
+          "inContents": false,
+          "pages": [
+            {
+              "wide": "pink",
+              "title": "Hot pink",
+              "text": "Tights the color of a highlighter, paisley platforms and a bubble of dark blue tulle.",
+              "focus": "50% 30%",
+              "background": "#f5c02f",
+              "words": "dark",
+              "layout": "left"
+            }
+          ]
+        },
+        {
+          "id": "sand",
+          "title": "Sand and gold",
+          "inContents": false,
+          "pages": [
+            {
+              "heading": "Sand and gold",
+              "intro": "Raw hems, open knits and every bracelet at once.",
+              "body": "The palette is quiet: cream, clay, brown, the color of the backdrop itself. What moves is the surface. Jersey left to curl at the edge, a knit you can see through, a white scarf that ends in ropes of beads, gold stacked on wrists, necks and ankles.",
+              "picture": "feather",
+              "caption": "The cover look: feathers and cream lace in the dunes"
+            },
+            { "photo": "family", "caption": "Raw hems", "focus": "50% 40%", "words": "dark" }
+          ]
+        },
+        {
+          "id": "rabbit",
+          "title": "Follow the rabbit",
+          "pages": [
+            { "photo": "rabbit", "title": "Follow the rabbit", "caption": "Satin bows on the lapel, the pocket, the cuffs", "focus": "48% 40%" },
+            { "photo": "ears", "caption": "Ribbed hood, knitted ruff, wide trousers", "focus": "55% 50%" }
+          ]
+        },
+        {
+          "id": "touch",
+          "title": "Clothes you want to touch",
+          "opensOn": 2,
+          "pages": [
+            { "photo": "scarf", "caption": "Embroidered scarf, tapestry vest, a storm of fringe", "focus": "45% 30%" },
+            {
+              "heading": "Clothes you want to touch",
+              "intro": "Blu is a fiber artist as well as a designer, and it shows up close.",
+              "body": "Look at the edges. Fringe comes off a shoulder in black and peach. A fur hood hides a cable-knit lining. Beads run down a dress in a vine, or crowd a collar until there is no cloth left to see. These are pictures you want to put a hand on.",
+              "picture": "fur",
+              "caption": "Fur outside, cable knit inside"
+            },
+            { "photo": "knit", "caption": "Green on green knit", "focus": "48% 60%" },
+            { "photo": "beads", "caption": "Beads, sequins and ribbon-tied tights", "focus": "45% 80%" },
+            { "photo": "doll", "caption": "Beading, bows and a doll’s painted joints", "focus": "50% 50%" },
+            { "photo": "organza", "caption": "Pink organza, blue velvet", "focus": "50% 40%" }
+          ]
+        },
+        {
+          "id": "lunch",
+          "title": "Lunch",
+          "inContents": false,
+          "pages": [
+            { "wide": "lunch", "title": "Lunch", "text": "Fur hat, heavy chain, pizza.", "focus": "50% 25%", "background": "#1b6fc0" },
+            { "photo": "sash", "caption": "Pleats, a corset, a sash of picture cards", "focus": "46% 50%" },
+            { "photo": "bags", "caption": "Every bag at once", "focus": "55% 50%" }
+          ]
+        },
+        {
+          "id": "close",
+          "title": "Close up",
+          "inContents": false,
+          "pages": [
+            { "photo": "gems", "title": "Close up", "caption": "Pink gems, coral hair", "focus": "45% 40%" },
+            { "photo": "collage", "caption": "Red stones, blue tears, cut paper", "focus": "50% 50%" },
+            { "photo": "paint", "caption": "Work in progress", "focus": "45% 50%" },
+            { "photo": "bag", "caption": "Ruffled bag, daisy corset, paisley jacket", "focus": "38% 50%" }
+          ]
+        },
+        {
+          "id": "dark",
+          "title": "After dark",
+          "pages": [
+            { "photo": "horse", "title": "After dark", "caption": "Painted horses, silk roses", "focus": "60% 30%" },
+            { "photo": "stool", "caption": "Half and half shirt, cowboy boots", "focus": "70% 50%" }
+          ]
+        },
+        {
+          "id": "studio",
+          "title": "Out of the studio",
+          "inContents": false,
+          "pages": [
+            { "photo": "barn", "title": "Out of the studio", "caption": "Zebra, leopard and a red armchair", "focus": "50% 80%", "titleStyle": "top" },
+            { "photo": "church", "caption": "Gold sleeves on the church steps", "focus": "50% 70%" }
+          ]
+        },
+        {
+          "id": "film",
+          "title": "Moving pictures",
+          "opensOn": 2,
+          "inContents": false,
+          "pages": [
+            { "photo": "alley", "caption": "Plaid skirt, matching cap", "focus": "50% 50%" },
+            {
+              "heading": "Moving pictures",
+              "intro": "The same clothes, in motion.",
+              "picture": "film",
+              "caption": "A still from one of Blu’s reels",
+              "link": { "label": "Watch the reels", "to": "https://www.instagram.com/blusview_/reels/" }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Play",
+      "about": "Cut, paste and dress up with her clothes",
+      "photo": "zips",
+      "opens": "collage",
+      "stories": [
+        {
+          "id": "runway",
+          "title": "Blu’s closet",
+          "pages": [
+            { "part": "runway", "class": "wide k table game", "attributes": "data-s=\"load\"" }
+          ]
+        },
+        {
+          "id": "collage",
+          "title": "The cutting table",
+          "pages": [
+            { "part": "cutting-table", "class": "wide k collage" }
+          ]
+        },
+        {
+          "id": "yourturn",
+          "title": "Your turn",
+          "pages": [
+            { "part": "your-turn", "class": "wide k table" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Work with Blu",
+      "about": "Commission a piece, a look or a shoot",
+      "photo": "coat",
+      "opens": "work",
+      "stories": [
+        {
+          "id": "pictures",
+          "title": "Every picture",
+          "pages": [
+            { "part": "pictures", "class": "wide idx" }
+          ]
+        },
+        {
+          "id": "work",
+          "title": "Start an inquiry",
+          "pages": [
+            { "part": "inquiry", "class": "tx work scr" }
+          ]
+        },
+        {
+          "id": "credits",
+          "title": "Credits",
+          "pages": [
+            { "part": "credits", "class": "tx cred scr" }
+          ]
+        }
+      ]
+    }
+  ]
+}

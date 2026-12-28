@@ -1,0 +1,27 @@
+<div class="in">
+  <h2>Work with Blu</h2>
+  <p class="st">A piece made, a shoot styled, a whole look directed. Write it here, then send it to her by email or on Instagram.</p>
+  <form id="ask">
+    <label>Your name<input id="f-name" required autocomplete="name"></label>
+    <label>What you need<select id="f-kind">
+      <option>A custom piece</option>
+      <option>Styling</option>
+      <option>Fiber art</option>
+      <option>Creative direction</option>
+      <option>Art direction</option>
+      <option>Something else</option>
+    </select></label>
+    <label>When you need it<input id="f-when" placeholder="A date or a rough month"></label>
+    <label>Tell her about it<textarea id="f-msg" required></textarea></label>
+    <div><button class="go">Write my message</button></div>
+    <div id="out" aria-live="polite">
+      <pre id="txt"></pre>
+      <div class="row">
+        <a class="go" id="mail" href="mailto:{{email}}">Email Blu</a>
+        <button type="button" class="go" id="copy">Copy message</button>
+        <a class="go" href="https://www.instagram.com/blusview_/" target="_blank" rel="noopener">Open Instagram</a>
+      </div>
+      <p class="addr">Her email is <b>{{email}}</b></p>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<!-- Made by tools/blu.py from the files in source/. Change those, then run: python tools/blu.py build -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BLU">
+<meta property="og:description" content="{{description}}">
+<meta property="og:image" content="/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icons/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="magazine.css">
+</head>
+<body>
+<div id="stage"><main id="mag" tabindex="0" aria-label="BLU magazine, swipe or use the arrow keys to turn pages">
+{{spreads}}
+</main></div>
+
+<div id="loupe" aria-hidden="true"></div>
+<p id="hint" role="status">Press and hold any picture to look closer</p>
+
+<nav id="bar" aria-label="Magazine">
+  <div id="line" aria-hidden="true"></div>
+  <a href="#cover">BLU</a>
+  <a id="here" href="#contents" aria-live="polite"><b></b><span></span></a>
+  <div id="chaps"></div>
+  <a class="inq" href="#work">Inquire</a>
+  <button id="pv" aria-label="Previous page"><svg viewBox="0 0 20 20"><path d="M13 3 6 10l7 7"/></svg></button>
+  <button id="nx" aria-label="Next page"><svg viewBox="0 0 20 20"><path d="m7 3 7 7-7 7"/></svg></button>
+</nav>
+
+<dialog id="box" aria-label="Picture viewer">
+  <img id="big" alt="">
+  <div><p id="cap"></p><button id="bp">Previous</button><button id="bn">Next</button><button id="bx">Close</button></div>
+</dialog>
+<dialog id="gm-mix" class="mix" aria-label="Mix a fabric"></dialog>
+
+<script>
+{{hold}}
+</script>
+<script>
+{{data}}
+</script>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
+<script src="fabric.js"></script>
+<script src="look.js"></script>
+<script src="table.js"></script>
+<script src="mag.js"></script>
+</body>
+</html>
