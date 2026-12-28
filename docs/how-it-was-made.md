@@ -31,6 +31,7 @@ Nine of the photos are soft, because they were cropped out of Instagram screensh
 - **Pages that couldn't scroll on an iPhone.** Safari's bars take more than 100 pixels. Text pages were cut off at the bottom, and there was no way down. Now text pages scroll, scrolling down at the end turns the page, and every page is checked at the size that is left.
 - **The magazine drifting sideways.** Bringing a button into view also scrolled the magazine by a few pixels, and every page after that sat off center.
 - **Captions that grew mid-turn.** A turning page is a copy of the real one, and the back of the leaf happened to share a class name with the back cover, so it took on its huge type. Class names are short here. Search `magazine.css` before you use a new one.
+- **A black cover.** The moving cover is drawn by the phone's graphics chip on top of the still photo. Now and then an iPhone hands the chip an empty picture, which draws as solid black. The canvas now never paints black, so the still photo shows through, and it sends the picture again. Anything drawn over a photo needs the same way out.
 - **Buttons under the iPhone's home line.** Anything at the bottom needs the safe area added.
 - **3D files that wouldn't load.** Some hosts refuse `.glb` files, so the shapes travel as text in `.js` files, with the pictures beside them as WebP.
 - **Tape across a face.** "Surprise me" in the scrapbook places things at random. It now keeps tape and pins away from the middle of people. Test anything random at least ten times.

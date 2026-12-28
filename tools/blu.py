@@ -208,6 +208,7 @@ def data(issue, photos):
     row = lambda r: [r['photo'], r['shape'], r['left'], r['top'], r['width'], r['ratio'], r['turn'], r['focus']] if 'photo' in r else [r['cutout'], 0, r['left'], r['top'], r['width'], 0, r['turn']]
     table, cut = read('collage.json'), read('cutouts.json')
     tables = {
+        'EMAIL': issue['site']['email'],
         'CHAPTERS': [[c['name'], opens(c)] for c in issue['chapters']],
         'PHOTOS': [[p['name'], p['label'], p['color']] + ([p['credit']] if p.get('credit') else []) for p in shown],
         'LOOKS': looks,

@@ -399,6 +399,13 @@
     return false;
   };
 
+  // Cloudflare scrambles email addresses in the page to hide them from robots, and relies on a script of its own to put
+  // them back. Blu's address is filled in here as well, so it is always right.
+  for (const e of document.querySelectorAll('[data-mail]')) {
+    if (e.dataset.mail !== 'link') e.textContent = EMAIL;
+    if (e.tagName === 'A') e.href = 'mailto:' + EMAIL;
+  }
+
   // the inquiry form
   $('ask').addEventListener('submit', e => {
     e.preventDefault();
@@ -406,7 +413,7 @@
     $('txt').textContent =
       `Hi Blu, I'm ${$('f-name').value.trim()}. I'm looking for: ${$('f-kind').value.toLowerCase()}.${w ? ` Timing: ${w}.` : ''}\n\n${$('f-msg').value.trim()}`;
     $('mail').href =
-      `${$('mail').href.split('?')[0]}?subject=${encodeURIComponent($('f-kind').value + ' for ' + $('f-name').value.trim())}&body=${encodeURIComponent($('txt').textContent)}`;
+      `mailto:${EMAIL}?subject=${encodeURIComponent($('f-kind').value + ' for ' + $('f-name').value.trim())}&body=${encodeURIComponent($('txt').textContent)}`;
     $('out').classList.add('on');
     $('copy').textContent = 'Copy message';
     $('out').scrollIntoView({ block: 'nearest', inline: 'nearest' });
@@ -516,7 +523,9 @@
     if (e.target.tagName === 'IMG') e.preventDefault();
   });
 
-  // the cover moves: hair and feathers lift in the wind, and sand runs along the dunes
+  // the cover moves: hair and feathers lift in the wind, and sand runs along the dunes.
+  // Two canvases do it, each on top of the still photo it moves. A phone that is short of memory can hand the graphics
+  // chip an empty picture, which draws as solid black, so black is never painted: the still photo shows through instead.
   const VS = 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
   const FS = `precision highp float;varying vec2 v;uniform sampler2D img,msk;uniform vec2 s,o;uniform float t,front;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
@@ -524,7 +533,7 @@ float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h
 void main(){vec2 u=v*s+o;vec3 m=texture2D(msk,u).rgb;float g=.72+.5*n(vec2(t*.35,1.));
 float a=sin(u.x*8.+t*1.15+sin(u.y*7.+t*.7)*1.4),b=sin(u.y*10.-t*.9+sin(u.x*8.+t*.4)*1.3);
 vec2 d=m.r*vec2(a*.0062+.0024,b*.0036)*g;float q=n(u*vec2(46.,34.)+vec2(t*1.5,t*.6))-.5;d+=m.g*g*vec2(q*.0085+a*.0024,q*.0052+b*.0012);
-vec4 c=texture2D(img,u+d);if(front<.5){float w=n(vec2(u.x*3.2+t*.62,u.y*78.+sin(u.x*5.)*3.))*n(vec2(u.x*9.+t*1.7,u.y*26.));c.rgb=mix(c.rgb,vec3(.98,.93,.87),m.b*smoothstep(.34,.85,w)*.55);}
+vec4 c=texture2D(img,u+d);if(c.r+c.g+c.b<.01){gl_FragColor=vec4(0.);return;}if(front<.5){float w=n(vec2(u.x*3.2+t*.62,u.y*78.+sin(u.x*5.)*3.))*n(vec2(u.x*9.+t*1.7,u.y*26.));c.rgb=mix(c.rgb,vec3(.98,.93,.87),m.b*smoothstep(.34,.85,w)*.55);}
 gl_FragColor=c;}`;
   const alive = async (im, msk, front) => {
     await Promise.all([im.decode(), msk.decode()]);
@@ -550,17 +559,20 @@ gl_FragColor=c;}`;
     gl.vertexAttribPointer(gl.getAttribLocation(pr, 'p'), 2, gl.FLOAT, false, 0, 0);
     const U = k => gl.getUniformLocation(pr, k);
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
-    [im, msk].forEach((x, i) => {
-      gl.activeTexture(gl.TEXTURE0 + i);
-      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, x);
-      for (const [a, b] of [
-        [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE],
-        [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE],
-        [gl.TEXTURE_MIN_FILTER, gl.LINEAR]
-      ])
-        gl.texParameteri(gl.TEXTURE_2D, a, b);
-    });
+    const slots = [gl.createTexture(), gl.createTexture()];
+    const send = () =>
+      [im, msk].forEach((x, i) => {
+        gl.activeTexture(gl.TEXTURE0 + i);
+        gl.bindTexture(gl.TEXTURE_2D, slots[i]);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, x);
+        for (const [a, b] of [
+          [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE],
+          [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE],
+          [gl.TEXTURE_MIN_FILTER, gl.LINEAR]
+        ])
+          gl.texParameteri(gl.TEXTURE_2D, a, b);
+      });
+    send();
     gl.uniform1i(U('img'), 0);
     gl.uniform1i(U('msk'), 1);
     gl.uniform1f(U('front'), front ? 1 : 0);
@@ -568,7 +580,17 @@ gl_FragColor=c;}`;
       O = U('o'),
       T = U('t');
     im.after(cv);
-    return t => {
+    // did the picture arrive? Looks at a few points of what was just drawn
+    const arrived = () => {
+      const dot = new Uint8Array(4);
+      return [0.3, 0.5, 0.7].some(x =>
+        [0.6, 0.7, 0.8].some(y => {
+          gl.readPixels((x * cv.width) | 0, (y * cv.height) | 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, dot);
+          return dot[3] > 0;
+        })
+      );
+    };
+    const draw = t => {
       const w = im.clientWidth,
         h = im.clientHeight,
         d = Math.min(devicePixelRatio, 2);
@@ -588,6 +610,7 @@ gl_FragColor=c;}`;
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
+    return { draw, send, arrived, look: 0, tries: 0 };
   };
   if (!calm)
     (async () => {
@@ -599,13 +622,21 @@ gl_FragColor=c;}`;
           F = await alive(f, m, 1);
         if (!A || !F) return;
         const step = ms => {
-          if (cur === 0 && !document.hidden) {
-            A(ms / 1000);
-            F(ms / 1000);
-          }
+          if (cur === 0 && !document.hidden)
+            for (const c of [A, F]) {
+              c.draw(ms / 1000);
+              if (ms < c.look) continue;
+              // empty: send the picture again, waiting a little longer each time
+              if (c.arrived() || c.tries > 5) c.look = Infinity;
+              else (c.send(), (c.look = ms + 700 * ++c.tries));
+            }
           requestAnimationFrame(step);
         };
         requestAnimationFrame(step);
+        // coming back from another app is when phones drop pictures, so look again
+        document.addEventListener('visibilitychange', () => {
+          for (const c of [A, F]) c.look = c.tries = 0;
+        });
         $('cover').classList.add('live');
       } catch (e) {
         console.warn('cover stays still', e);
