@@ -126,7 +126,7 @@ def shoot(g, wanted=''):
     look = lambda: Image.open(io.BytesIO(g.screenshot())).convert('RGB')
     stops = g.evaluate('''() => { const two = matchMedia('(min-width:900px) and (min-aspect-ratio:11/10)').matches;
       return [...document.querySelectorAll(two ? '.spread' : '.page')].map((e, i) => { const p = e.matches('.page') ? [e] : [...e.children]; return { i, n: p.map(x => x.dataset.p).join('-'), t: p.map(x => x.dataset.t || x.id).filter(Boolean)[0] || '', ids: p.map(x => x.id).filter(Boolean),
-        what: p.map(x => (x.querySelector('h2')?.textContent || '') + (x.querySelector('img')?.getAttribute('src') || '')).join() }; }); }''')
+        what: p.map(x => (x.querySelector('h2')?.textContent || '') + (x.querySelector('img')?.getAttribute('src') || '').split('?')[0]).join() }; }); }''')
     if wanted:
         title = g.evaluate('id => document.getElementById(id)?.closest(".page")?.dataset.t || ""', wanted)
         stops = [s for s in stops if wanted in s['ids'] or (title and s['t'] == title) or wanted in s['n'].split('-')]

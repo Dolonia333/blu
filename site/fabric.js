@@ -51,7 +51,7 @@ const Cloth = (() => {
         ok(i);
       };
       i.onerror = no;
-      i.src = `fab/${id}.jpg`;
+      i.src = asset(`fab/${id}.jpg`);
     }));
   // small seeded random, so the same mix always looks the same
   const rnd = s => () => ((s = (Math.imul(s ^ (s >>> 15), 2246822519) + 0x6d2b79f5) | 0) >>> 0) / 4294967296;

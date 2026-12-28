@@ -57,10 +57,10 @@
     const A = phone.matches ? COLLAGE.tall : COLLAGE.wide;
     let n = 0;
     col.innerHTML = A.map(([k, s, x, y, w, ar, r, pos], i) => {
-      if (!s) return `<img class="st" src="cut/${k}.webp" alt="" style="left:${x}%;top:${y}%;width:${w}%;--r:${r}deg;--d:${1 + (i % 3)}">`;
+      if (!s) return `<img class="st" src="${asset(`cut/${k}.webp`)}" alt="" style="left:${x}%;top:${y}%;width:${w}%;--r:${r}deg;--d:${1 + (i % 3)}">`;
       const p = dealt ? dealt[n++ % dealt.length] : k,
         f = p === k ? pos : COLLAGE.focus[p] || '50% 25%';
-      return `<button class="sh" data-k="${p}" aria-label="Open picture" style="left:${x}%;top:${y}%;width:${w}%;aspect-ratio:${ar};--r:${r}deg;--d:${(i % 3) * 0.4}"><img loading="lazy" src="img/${p}.jpg" alt="" style="object-position:${f};${SHAPE[s]}"></button>`;
+      return `<button class="sh" data-k="${p}" aria-label="Open picture" style="left:${x}%;top:${y}%;width:${w}%;aspect-ratio:${ar};--r:${r}deg;--d:${(i % 3) * 0.4}"><img loading="lazy" src="${asset(`img/${p}.jpg`)}" alt="" style="object-position:${f};${SHAPE[s]}"></button>`;
     }).join('');
   };
   collage();
@@ -437,7 +437,7 @@
   const image = async it => {
     if (it.t !== 'p') return drawn(it);
     const i = new Image();
-    i.src = `cut/${it.k}.webp`;
+    i.src = asset(`cut/${it.k}.webp`);
     await i.decode().catch(() => {});
     return i;
   };
@@ -704,7 +704,7 @@
     bits.className = 'bits ' + t.toLowerCase();
     if (t === 'Pieces' || t === 'People')
       for (const [k, n, w] of t === 'Pieces' ? PIECES : PEOPLE)
-        tile(n, () => add({ t: 'p', k, w })).innerHTML = `<img loading="lazy" src="cut/${k}.webp" alt="">`;
+        tile(n, () => add({ t: 'p', k, w })).innerHTML = `<img loading="lazy" src="${asset(`cut/${k}.webp`)}" alt="">`;
     if (t === 'Fabrics') {
       const m = tile('Piece two fabrics together', () => {
         const f = [...FABRICS]
@@ -759,7 +759,7 @@
           paper = k;
           back();
           keep();
-        }).innerHTML = `<img loading="lazy" src="fab/${k}.jpg" alt="">`;
+        }).innerHTML = `<img loading="lazy" src="${asset(`fab/${k}.jpg`)}" alt="">`;
     }
   };
   $('sb-tabs').innerHTML = ['Pieces', 'People', 'Fabrics', 'Letters', 'Trims', 'Paper']

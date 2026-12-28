@@ -55,7 +55,7 @@
     st.style.background = L.bg;
     im.style.transition = 'none';
     im.style.opacity = 0;
-    const src = `img/${k}.jpg`;
+    const src = asset(`img/${k}.jpg`);
     im.onload = () => {
       pick(-1);
       im.offsetWidth;
@@ -74,7 +74,7 @@
     });
   };
   pk.innerHTML = LOOKS.map(
-    l => `<button data-k="${l.k}" aria-label="${l.n}"><img loading="lazy" src="th/${l.k}.jpg" alt=""></button>`
+    l => `<button data-k="${l.k}" aria-label="${l.n}"><img loading="lazy" src="${asset(`th/${l.k}.jpg`)}" alt=""></button>`
   ).join('');
   pk.onclick = e => {
     const b = e.target.closest('button');
@@ -109,8 +109,8 @@
   const scene = k => {
     S = SCENES.find(s => s.k === k);
     const p = (phone.matches && S.phone) || S.pos || '50% 50%';
-    $('sc-base').src = `img/${k}.jpg`;
-    $('sc-fig').src = `img/fig-${k}.webp`;
+    $('sc-base').src = asset(`img/${k}.jpg`);
+    $('sc-fig').src = asset(`img/fig-${k}.webp`);
     for (const i of [$('sc-base'), $('sc-fig')]) i.style.objectPosition = p;
     $('sc-base').alt = `${S.n}: ${S.t}`;
     $('sc-name').textContent = S.n;
@@ -123,7 +123,7 @@
     });
   };
   sp.innerHTML = SCENES.map(
-    l => `<button data-k="${l.k}" aria-label="${l.n}"><img loading="lazy" src="th/${l.k}.jpg" alt=""></button>`
+    l => `<button data-k="${l.k}" aria-label="${l.n}"><img loading="lazy" src="${asset(`th/${l.k}.jpg`)}" alt=""></button>`
   ).join('');
   sp.onclick = e => {
     const b = e.target.closest('button');

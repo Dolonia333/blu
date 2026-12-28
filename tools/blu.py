@@ -12,6 +12,7 @@ Building and checking need only Python 3.9 or newer.
 Adding photos also needs Pillow: pip install -r tools/requirements.txt
 """
 import argparse
+import hashlib
 import html
 import io
 import json
@@ -66,6 +67,45 @@ def tidy(value, indent=0, width=150):
 
 def save(name, value):
     write(SOURCE / name, tidy(value) + '\n')
+
+
+# ---------------------------------------------------------------- addresses
+
+def asset(path):
+    """The address of a file in site/, ending in a short code made from what is in the file.
+
+    Browsers and Cloudflare keep files for hours or days. When a file changes, its code and so its address change too,
+    and everybody gets the new one on their next visit, instead of a new page with last week's scripts.
+    """
+    file = SITE / path
+    if file.suffix == '.woff2' or not file.is_file():  # fonts.css asks for the fonts by their plain names. check() reports what is missing
+        return path
+    body = file.read_bytes()
+    if file.suffix not in ('.jpg', '.png', '.webp'):
+        body = body.replace(b'\r\n', b'\n')  # so Windows makes the same code
+    return f'{path}?v={hashlib.sha256(body).hexdigest()[:6]}'
+
+
+def with_codes(text):
+    return re.sub(r'\b(src|href)="([\w./-]+\.(?:js|css|jpg|png|webp))"', lambda m: f'{m[1]}="{asset(m[2])}"', text)
+
+
+def codes():
+    """The code of everything the scripts load by name. asset() in source/page.html looks them up."""
+    files = [f.relative_to(SITE).as_posix() for d in ('cl', 'cut', 'fab', 'img', 'm', 'th') for f in sorted((SITE / d).iterdir())
+             if f.suffix in ('.jpg', '.png', '.webp', '.json')]
+    return {f: asset(f).split('?v=')[1] for f in files}
+
+
+def modules():
+    """The import map: where to find each script that another script imports."""
+    at = {'three': 'vendor/three/three.module.min.js'}
+    for f in sorted(SITE.rglob('*.js')):
+        path = f.relative_to(SITE).as_posix()
+        at['./' + path] = path
+        if path.startswith('vendor/three/addons/'):
+            at[path[len('vendor/'):]] = path
+    return json.dumps({'imports': {name: './' + asset(path) for name, path in at.items()}}, separators=(',', ':'))
 
 
 # ---------------------------------------------------------------- the pages
@@ -217,6 +257,7 @@ def data(issue, photos):
         'COLLAGE': {'wide': [row(r) for r in table['computer']], 'tall': [row(r) for r in table['phone']],
                     'deal': [p['name'] for p in shown if p.get('shuffle', True)], 'focus': {p['name']: p['focus'] for p in shown if p.get('focus')}},
         'CUTOUTS': {k: [[c['file'], c['name'], c['size']] for c in cut[k]] for k in ('pieces', 'people')},
+        'FILES': codes(),
     }
     return '\n'.join(f'const {k} = {json.dumps(v, ensure_ascii=False, separators=(",", ":"))};' for k, v in tables.items()).replace('</', '<\\/')
 
@@ -224,13 +265,14 @@ def data(issue, photos):
 def build():
     """The whole of site/index.html, as text."""
     maker = Issue()
-    site, page = maker.issue['site'], (SOURCE / 'page.html').read_text('utf-8')
+    site, page = maker.issue['site'], with_codes((SOURCE / 'page.html').read_text('utf-8'))
     slots = {
         'title': esc(site['title']),
         'description': esc(site['description']),
-        'spreads': maker.lay_out(),
+        'spreads': with_codes(maker.lay_out()),
         'hold': (SOURCE / 'hold.js').read_text('utf-8').strip(),  # has to run before the first page is painted, so it sits in the page itself
         'data': data(maker.issue, list(maker.photos.values())),
+        'modules': modules(),
     }
     return re.sub(r'\{\{(\w+)\}\}', lambda m: slots[m.group(1)], page)
 
@@ -261,7 +303,7 @@ def check():
         return [f'Something in source/ is missing its {e}. Compare it with a similar entry in the same file.']
     made = SITE / 'index.html'
     if not made.exists() or made.read_text('utf-8').replace('\r\n', '\n') != page:
-        bad.append('site/index.html does not match source/. Run: python tools/blu.py build')
+        bad.append('site/index.html is older than the files it is made from. Run: python tools/blu.py build')
 
     exists = lambda f: (SITE / f).is_file()
     photos = read('photos.json')
@@ -323,12 +365,15 @@ def check():
         bad.append(f'Two things on the page are both called "{i}". Every story id has to be different.')
     for i in sorted(set(re.findall(r'href="#([\w-]+)"', page)) - set(ids)):
         bad.append(f'A link goes to "#{i}", but no page has that id.')
-    for f in sorted(set(re.findall(r'(?:src|href)="(?!https?:|mailto:|data:|#)([^"]+)"', page))):
+    for f in sorted({f.split('?')[0] for f in re.findall(r'(?:src|href)="(?!https?:|mailto:|data:|#)([^"]+)"', page)}):
         if not exists(f):
             bad.append(f'The page uses site/{f}, which is missing.')
     css = (SITE / 'magazine.css').read_text('utf-8')
     if css.count('{') != css.count('}'):
         bad.append('site/magazine.css has a { without its }, or the other way round.')
+    for f in sorted(SITE.glob('*.js')):
+        for quote, address in re.findall(r"""(?<!asset\()(["'`])((?:cl|cut|fab|img|m|th)/[^"'`\n]*\.(?:jpg|png|webp|json))\1""", f.read_text('utf-8')):
+            bad.append(f'site/{f.name} loads {address} by its plain name, so visitors could be left with an old copy. Write asset({quote}{address}{quote}).')
     # everything has to load from the site itself, so it keeps working for years
     for f in ['index.html', 'magazine.css', *sorted(p.name for p in SITE.glob('*.js'))]:
         text = page if f == 'index.html' else (SITE / f).read_text('utf-8')
@@ -474,9 +519,7 @@ def add(a):
     print(f'{"Replaced" if a.replace else "Added"} "{name}", {big.size[0]} x {big.size[1]} pixels.')
     if max(big.size) < SOFT:
         print(f'It is small, so it will look soft as a full page. Ask for the original file, or use it in a small picture.')
-    if a.replace:
-        print('People who visited this week may see the old picture for up to seven days.')
-    else:
+    if not a.replace:
         guess = '' if a.color else ' That color is a guess: change it in source/photos.json if it is wrong.'
         print(f'It is in Every picture, under {entry["color"]}, and in the collage shuffle.{guess}')
         print('To give it a page of its own, see docs/pages.md.')

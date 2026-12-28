@@ -58,7 +58,7 @@ Edit the entry in `source/photos.json`, then build. Labels, descriptions, colors
 python tools/blu.py add new-photos/better.jpg --name court --replace
 ```
 
-The words stay. If the new copy is cropped differently, check every place it is used, because focus points and details are measured on the old one. Browsers keep photos for a week, so recent visitors may see the old one for a few days.
+The words stay. If the new copy is cropped differently, check every place it is used, because focus points and details are measured on the old one.
 
 ## Take one down
 

@@ -22,7 +22,7 @@ const models = {},
       throw e;
     }));
 export const ready = (async () => {
-  FIT = await (await fetch('m/fit.json')).json();
+  FIT = await (await fetch(asset('m/fit.json'))).json();
   await model('doll');
 })();
 

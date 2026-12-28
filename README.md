@@ -65,7 +65,9 @@ cd /volume1/docker/blu
 git pull
 ```
 
-The new version shows on the next visit. Only a change to `nginx.conf` or `docker-compose.yml` needs a restart. Browsers keep photos for a week, so a photo that was swapped under the same name can take that long to change for people who were just there.
+The new version shows on the next visit, swapped photos included. Only a change to `nginx.conf` or `docker-compose.yml` needs a restart.
+
+If the folder was uploaded instead of cloned, download the ZIP again and upload its `site` folder over the old one.
 
 To publish by itself, put the same two lines in **Control Panel > Task Scheduler > Create > Scheduled Task > User-defined script**, run as the user who cloned the folder. Then everything that reaches `main` goes live at the next run.
 

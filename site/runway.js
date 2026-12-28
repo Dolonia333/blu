@@ -778,7 +778,7 @@ const showPiece = async k => {
   $('rd-name').textContent = s[2];
   $('rd-text').textContent = s[3];
   $('rd-photo').onclick = () => window.openPicture?.(s[1]);
-  $('rd-photo').querySelector('img').src = `th/${s[1]}.jpg`;
+  $('rd-photo').querySelector('img').src = asset(`th/${s[1]}.jpg`);
   for (const b of $('rd-picks').children) b.setAttribute('aria-pressed', b.dataset.k === k);
   const g = (await load3d(k)).scene;
   if (n !== roundSeq) return free(g);
@@ -820,7 +820,7 @@ const openRound = () => {
   if (roundObj) roundObj.visible = true;
   else {
     $('rd-picks').innerHTML = ROUND.map(
-      s => `<button data-k="${s[0]}" aria-label="${esc(s[2])}"><img loading="lazy" src="${s[4]}" alt=""></button>`
+      s => `<button data-k="${s[0]}" aria-label="${esc(s[2])}"><img loading="lazy" src="${asset(s[4])}" alt=""></button>`
     ).join('');
     $('rd-picks').onclick = e => {
       const b = e.target.closest('button');
@@ -950,7 +950,7 @@ const panel = () => {
       .map(([k, n]) => `<button data-leg="${k}" aria-pressed="${leg === k}">${n}</button>`)
       .join('')}</div>`;
   if (list)
-    h += `<div class="pcs">${list.map(([k, n]) => `<button data-p="${k}" aria-pressed="${tab === 'extras' ? !!me.extras[k] : cur?.[0] === k}"><img loading="lazy" src="cl/${k === 'none' ? 'none' : tab + '-' + k}.webp" alt=""><span>${n}</span></button>`).join('')}</div>`;
+    h += `<div class="pcs">${list.map(([k, n]) => `<button data-p="${k}" aria-pressed="${tab === 'extras' ? !!me.extras[k] : cur?.[0] === k}"><img loading="lazy" src="${asset(`cl/${k === 'none' ? 'none' : tab + '-' + k}.webp`)}" alt=""><span>${n}</span></button>`).join('')}</div>`;
   if (tab === 'hair') h += `<div class="cap2">Color</div>` + colors(HAIRS, me.hair?.[1], 'hair', 'Hair color');
   if (tab === 'face')
     h += `<div class="face"><div class="cap2">Skin</div>${colors(SKINS, me.skin, 'skin', 'Skin')}<div class="cap2">Eyeshadow</div>${colors(LIDS, me.lids, 'lids', 'Eyeshadow')}<div class="cap2">Lips</div>${colors(LIPS, me.lips, 'lips', 'Lips')}<div class="cap2">Eyes</div>${colors(EYES, me.eyes, 'eyes', 'Eye color')}</div>`;
@@ -1091,7 +1091,7 @@ const mixer = () => {
       });
       $('mx-name').textContent = f.map(k => FAB[k].name).join(' + ');
     };
-  d.innerHTML = `<div class="mxl"><canvas width="512" height="512" aria-label="Your fabric"></canvas><p id="mx-name"></p></div><div class="mxr"><h3>Mix a fabric</h3><p>Pick two or three of hers, then how to sew them.</p><div class="how">${MIXES.map(([k, n]) => `<button data-how="${k}">${n}</button>`).join('')}</div><div class="mxf">${FABRICS.map(([k, n]) => `<button data-f="${k}" aria-label="${n}" title="${n}"><img src="fab/${k}.jpg" alt=""></button>`).join('')}</div><div class="acts"><button class="go" id="mx-use">Use it</button><button id="mx-cut">Cut it again</button><button id="mx-x">Close</button></div></div>`;
+  d.innerHTML = `<div class="mxl"><canvas width="512" height="512" aria-label="Your fabric"></canvas><p id="mx-name"></p></div><div class="mxr"><h3>Mix a fabric</h3><p>Pick two or three of hers, then how to sew them.</p><div class="how">${MIXES.map(([k, n]) => `<button data-how="${k}">${n}</button>`).join('')}</div><div class="mxf">${FABRICS.map(([k, n]) => `<button data-f="${k}" aria-label="${n}" title="${n}"><img src="${asset(`fab/${k}.jpg`)}" alt=""></button>`).join('')}</div><div class="acts"><button class="go" id="mx-use">Use it</button><button id="mx-cut">Cut it again</button><button id="mx-x">Close</button></div></div>`;
   d.onclick = e => {
     const b = e.target.closest('button');
     if (!b) return;

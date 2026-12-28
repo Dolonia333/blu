@@ -307,7 +307,7 @@
   const draw = c => {
     set = c === 'All' ? PHOTOS : PHOTOS.filter(p => p[2] === c);
     $('grid').innerHTML = set
-      .map((p, i) => `<button data-i="${i}" aria-label="Open: ${p[1]}"><img loading="lazy" src="th/${p[0]}.jpg" alt="${p[1]}"></button>`)
+      .map((p, i) => `<button data-i="${i}" aria-label="Open: ${p[1]}"><img loading="lazy" src="${asset(`th/${p[0]}.jpg`)}" alt="${p[1]}"></button>`)
       .join('');
     $('filters').innerHTML = ['All', 'Red', 'Yellow', 'Blue', 'Green', 'Earth', 'White', 'Dark']
       .map(k => `<button aria-pressed="${k === c}" data-c="${k}">${k}</button>`)
@@ -324,7 +324,7 @@
   const show = i => {
       at = (i + set.length) % set.length;
       const p = set[at];
-      $('big').src = `img/${p[0]}.jpg`;
+      $('big').src = asset(`img/${p[0]}.jpg`);
       $('big').alt = p[1];
       $('cap').textContent = p[3] ? `${p[1]}. ${p[3]}` : p[1];
     },
@@ -617,7 +617,7 @@ gl_FragColor=c;}`;
       try {
         const [b, f] = $('cover').querySelectorAll('img'),
           m = new Image();
-        m.src = 'img/cover-mask.png';
+        m.src = asset('img/cover-mask.png');
         const A = await alive(b, m, 0),
           F = await alive(f, m, 1);
         if (!A || !F) return;

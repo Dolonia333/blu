@@ -51,8 +51,10 @@
 </script>
 <script>
 {{data}}
+// A file's address with its code. The build makes the codes, and a file that changes gets a new one, so nobody is left with an old copy.
+const asset = f => (FILES[f] ? f + '?v=' + FILES[f] : f);
 </script>
-<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
+<script type="importmap">{{modules}}</script>
 <script src="fabric.js"></script>
 <script src="look.js"></script>
 <script src="table.js"></script>

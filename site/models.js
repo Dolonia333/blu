@@ -1,6 +1,7 @@
 // Her pieces in 3D: the shape travels as text (m/<name>.js) and the fabric as pictures (m/<name>-0.webp …).
 import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+T.DefaultLoadingManager.setURLModifier(asset); // asset() is in source/page.html
 const gl = new GLTFLoader().register(p => {
     p.textureLoader = new T.TextureLoader(p.options.manager);
     return { name: 'plain-images' };

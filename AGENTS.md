@@ -17,7 +17,7 @@ This is the website of Blu ([@blusview_](https://www.instagram.com/blusview_/)),
 | `source/photos.json` | Every photo: name, label, color group, description | `tools/blu.py add` writes it. Edit the words by hand |
 | `source/looks.json`, `scenes.json`, `round.json`, `cutouts.json`, `collage.json` | The words and photos in the interactive pages | Yes |
 | `source/parts/`, `source/page.html` | Pages made by hand, and the frame around all pages | Yes |
-| `site/index.html` | Made from `source/` by the build | **Never by hand** |
+| `site/index.html` | Made by the build | **Never by hand** |
 | `site/magazine.css` | All the styles, phones first, then computers, then short laptops | Yes |
 | `site/mag.js` | Turning pages, picture viewer, magnifier, moving cover, inquiry form | Yes |
 | `site/look.js`, `table.js`, `fabric.js`, `runway.js`, `models.js` | Head to toe and scenes, collage and scrapbook, fabrics, the 3D stage and its models | Yes |
@@ -37,6 +37,8 @@ python tools/shots.py --compare       # photographs the pages that changed since
 ```
 
 The last one takes two or three minutes, so run it in the background if your tool cuts long commands short. Then open `shots/changed-phone.jpg` and `shots/changed-computer.jpg` and look at them. Only the pages you meant to change should be there. Check that no title covers a face, no caption is cut, and the garment is still in frame. The tools cannot see any of that.
+
+The build ends each address with a short code made from the file, like `mag.js?v=b32f23`. Browsers and Cloudflare keep files for hours or days, and a new code is what gets a changed file to visitors on their next visit. So build after changing anything in `site/` too, and in a script write `asset('img/court.jpg')`, never the plain path. `check` catches both.
 
 Commit in plain words that say what a visitor would notice, like "Add four photos from the desert shoot". A push to `main` can go live, so push only finished work.
 

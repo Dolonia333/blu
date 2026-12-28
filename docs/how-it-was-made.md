@@ -32,6 +32,7 @@ Nine of the photos are soft, because they were cropped out of Instagram screensh
 - **The magazine drifting sideways.** Bringing a button into view also scrolled the magazine by a few pixels, and every page after that sat off center.
 - **Captions that grew mid-turn.** A turning page is a copy of the real one, and the back of the leaf happened to share a class name with the back cover, so it took on its huge type. Class names are short here. Search `magazine.css` before you use a new one.
 - **A black cover.** The moving cover is drawn by the phone's graphics chip on top of the still photo. Now and then an iPhone hands the chip an empty picture, which draws as solid black. The canvas now never paints black, so the still photo shows through, and it sends the picture again. Anything drawn over a photo needs the same way out.
+- **A new page with old scripts.** Cloudflare has browsers keep scripts for four hours. In a test, a phone that had just been on the site got the new page with the old scripts, and it broke. Every address now ends in a code that changes with the file, so the page and its scripts always match.
 - **Buttons under the iPhone's home line.** Anything at the bottom needs the safe area added.
 - **3D files that wouldn't load.** Some hosts refuse `.glb` files, so the shapes travel as text in `.js` files, with the pictures beside them as WebP.
 - **Tape across a face.** "Surprise me" in the scrapbook places things at random. It now keeps tape and pins away from the middle of people. Test anything random at least ten times.
