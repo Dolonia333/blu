@@ -1,0 +1,27 @@
+# Runs on every push. It builds the page from source/, looks for mistakes, and saves the page if it changed,
+# so words can be edited on github.com from a phone. A mistake shows as a red cross, with the reason in the log.
+name: Site
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: site-${{ github.ref }}
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build the page
+        run: python3 tools/blu.py build
+      - name: Look for mistakes
+        run: python3 tools/blu.py check
+      - name: Save the page if it changed
+        if: github.event_name == 'push'
+        run: |
+          if git diff --quiet site/index.html; then echo "Already up to date."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Rebuild the page" site/index.html
+          git push
