@@ -1,0 +1,10 @@
+services:
+  blu:
+    image: nginx:alpine
+    container_name: blu
+    restart: unless-stopped
+    ports:
+      - "8490:80" # change 8490 if something on the NAS already uses it
+    volumes:
+      - ./site:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
